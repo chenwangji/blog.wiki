@@ -1,5 +1,5 @@
 #### new 模拟
-```javascirpt
+```javascript
 function newFunc(father, ...rest) {
   var result = {};
   result.__proto__ = father.prototype;
