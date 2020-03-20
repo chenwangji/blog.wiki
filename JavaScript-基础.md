@@ -125,5 +125,25 @@ function newFunc(father, ...rest) {
   console.log(o[symbolName] === obj[symbolName]);
 ```
 
+## 比较完善的事件代理
+```javascript
+function delegate(element, eventType, selector, fn) {
+    element.addEventListener(eventType, e => {
+        let el = e.target
+        while (!el.matches(selector)) {
+            if (element === el) {
+                el = null
+                break
+            }
+            el = el.parentNode
+        }
+
+        el && fn.call(el, e, el)
+    })
+
+    return element
+}
+```
+
 
 
